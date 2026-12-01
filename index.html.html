@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Power Automate Desktop: 19-Day Syllabus</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --surface: #f4f8ff;
+      --ink: #0a0a0a;
+      --muted: #4b5563;
+      --blue: #1d4ed8;
+      --blue-soft: #dbe8ff;
+      --line: #dbe3f0;
+      --hero: #0a0a0a;
+      --hero-ink: #fff;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000;
+        --surface: #0d1424;
+        --ink: #f5f7fb;
+        --muted: #9aa6bd;
+        --blue: #5b8cff;
+        --blue-soft: #14264d;
+        --line: #1f2a44;
+        --hero: #0d1424
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000;
+      --surface: #0d1424;
+      --ink: #f5f7fb;
+      --muted: #9aa6bd;
+      --blue: #5b8cff;
+      --blue-soft: #14264d;
+      --line: #1f2a44;
+      --hero: #0d1424
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: 16px;
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    header {
+      background: var(--hero);
+      color: var(--hero-ink);
+      padding: 56px 24px 48px;
+      border-bottom: 6px solid var(--blue)
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -.02em;
+      max-width: 18ch
+    }
+
+    header p {
+      margin: 0 0 24px;
+      color: #c3cde0;
+      max-width: 56ch
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .stats span {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px
+    }
+
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 32px;
+      padding: 32px 24px 64px
+    }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      max-height: calc(100vh - 32px);
+      overflow: auto
+    }
+
+    nav h2 {
+      font-size: 14px;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    nav a {
+      display: flex;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      border-left: 3px solid transparent
+    }
+
+    nav a b {
+      color: var(--blue);
+      min-width: 44px
+    }
+
+    nav a:hover {
+      background: var(--surface)
+    }
+
+    nav a.on {
+      background: var(--blue-soft);
+      border-left-color: var(--blue)
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px
+    }
+
+    .tools input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--blue)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px
+    }
+
+    h3.phase {
+      font-size: 20px;
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink)
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--bg)
+    }
+
+    details[open] {
+      border-color: var(--blue);
+      background: var(--surface)
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary .d {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 13px;
+      white-space: nowrap
+    }
+
+    details[open] summary .d {
+      background: var(--blue);
+      color: #fff
+    }
+
+    summary .c {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+      white-space: nowrap
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1
+    }
+
+    details[open] summary::after {
+      content: "\2212"
+    }
+
+    ul {
+      margin: 0;
+      padding: 0 18px 16px 44px
+    }
+
+    li {
+      margin: 6px 0
+    }
+
+    li::marker {
+      color: var(--blue)
+    }
+
+    .hide {
+      display: none
+    }
+
+    mark {
+      background: var(--blue-soft);
+      color: inherit;
+      border-radius: 3px
+    }
+
+    .tip {
+      margin-top: 32px;
+      padding: 16px 20px;
+      border-left: 5px solid var(--blue);
+      background: var(--surface);
+      border-radius: 0 12px 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 12px
+    }
+
+    td,
+    th {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left
+    }
+
+    .sum {
+      overflow-x: auto
+    }
+
+    @media(max-width:820px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      nav {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Power Automate Desktop: 19-Day Syllabus</h1>
+      <p>From first flow to capstone project and PL-500 prep. Plan for 2–3 hours a day, about four weeks in total.</p>
+      <div class="stats"><span>19 days</span><span>14 core + 5 advanced</span><span>6 mini projects</span><span>PL-500
+          ready</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Days">
+      <h2>Jump to a day</h2>
+      <div id="nav"></div>
+    </nav>
+    <main>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search topics (e.g. Excel, selectors, regex)"
+          aria-label="Search topics">
+        <button id="all">Expand all</button><button id="none" class="ghost">Collapse all</button>
+      </div>
+      <div id="list"></div>
+      <div class="sum">
+        <h3 class="phase">Summary</h3>
+        <table>
+          <tr>
+            <th>Section</th>
+            <th>Days</th>
+          </tr>
+          <tr>
+            <td>Core Desktop (Days 1–14)</td>
+            <td>14</td>
+          </tr>
+          <tr>
+            <td>Extra topics (Days 15–17)</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Dispatcher/performer project (Day 18)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Capstone and interview prep (Day 19)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td><b>Total</b></td>
+            <td><b>19</b></td>
+          </tr>
+        </table>
+      </div>
+      <div class="tip"><b>Tip:</b> if you already know Excel and basic programming logic, you can finish in about 14–15
+        days. At 1 hour per day, double the timeline.</div>
+    </main>
+  </div>
+
+  <script>
+    const P = [
+      ["Foundations", [
+        ["Introduction and Setup", ["What is RPA; Power Automate Desktop vs Cloud", "Power Automate Desktop vs other RPA tools (UiPath, Automation Anywhere)", "Licensing: free, Premium, attended vs unattended", "Installation and interface tour: flow designer, actions pane, variables pane, subflows", "The Console: creating, running and scheduling flows; flow settings", "Recorder and first “Hello World” flow"]],
+        ["Variables and Data Types", ["Variable types: text, number, boolean, list, datatable, datarow, custom object", "Creating, modifying and clearing variables", "Input/output variables and sensitive variables", "Variable properties and text-to-number conversions"]],
+        ["Flow Control", ["If / Else / Switch conditions", "Loops: For each, Loop, Loop condition", "Exit loop, Next loop, Label and Go to", "Wait actions"]],
+        ["Data Manipulation", ["Text actions: split, replace, trim, pad, parse, convert", "Datetime actions: add, subtract, get current, format", "List actions: add, sort, remove duplicates, merge", "Datatable and datarow handling", "Math functions: random numbers, rounding, calculations", "Active Directory-style structured data handling"]]]],
+      ["Files and Documents", [
+        ["Excel Automation", ["Launch/attach Excel, read and write cells and ranges", "Find and replace, sort, filter, add/delete rows and columns", "Excel formatting: color cells, autofit columns", "Run Excel macros, save and close", "Working without Excel installed (CSV and alternative approaches)", "Mini project: Excel data cleanup"]],
+        ["Files, Folders, CSV and PDF", ["File and folder actions: copy, move, delete, rename, zip/unzip", "Read/write text and CSV files, including different encodings", "Folder monitoring patterns", "Extract text and tables from PDFs", "Mini project: file organizer bot"]]]],
+      ["UI and Web Automation", [
+        ["UI Automation (Desktop Apps)", ["UI elements and selectors", "Mouse and keyboard actions, window actions", "Click, populate text field, select dropdown, extract data", "Working with Notepad, Calculator and legacy apps"]],
+        ["Advanced UI and Image-Based Automation", ["Editing and customizing selectors: dynamic selectors, wildcards", "Image-based automation and OCR", "Screenshots and clipboard actions", "Handling pop-ups and unstable UIs"]],
+        ["Web Automation", ["Launch browsers (Edge, Chrome, Firefox); browser extension setup", "Click, fill forms, extract data from web pages", "Web tables, pagination, downloading files", "Dynamic web elements, iframes and shadow DOM", "Login pages and CAPTCHA limitations", "Browser automation vs UI automation: when to use which", "Mini project: web scraping bot"]]]],
+      ["Integrations and Reliability", [
+        ["Email, Database and Other Integrations", ["Outlook and IMAP/POP3/SMTP actions", "SQL database connections: open, execute, close", "Word, FTP, system services", "Mini project: email report bot"]],
+        ["Error Handling, Subflows and Debugging", ["On block error, retry policies, error variables", "Subflows and calling other flows", "Debugging: breakpoints, run from action, step through", "Logging and troubleshooting"]],
+        ["Scripting, Regex and AI", ["Regular expressions", "Run PowerShell, VBScript, JavaScript, Python and DOS commands", "AI Builder basics: form processing, text recognition", "Cognitive actions"]]]],
+      ["Cloud and Security", [
+        ["Desktop and Cloud Integration", ["Triggering desktop flows from cloud flows", "Attended vs unattended execution", "On-premises data gateway and machine registration", "Machine groups and run queues", "Input/output variables between cloud and desktop flows", "Run history, logs and monitoring in the Power Automate portal"]],
+        ["Security and Best Practices", ["Credential handling, Azure Key Vault, sensitive data", "Naming conventions and reusable components", "Performance optimization", "Version control and solutions (ALM basics)"]]]],
+      ["Extra Topics", [
+        ["User Interaction and System Actions", ["Message boxes and dialogs: display message, input dialogs, select from list", "Custom forms for attended bots", "System actions: take screenshot, run application, terminate process, shutdown/restart, print documents, play sound, set screen resolution", "Clipboard get/set and text-to-speech (speak text)"]],
+        ["Mouse, Keyboard, OCR and Security Utilities", ["Send keys, hotkeys, drag and drop", "Move mouse to image or text on screen", "OCR options: Tesseract vs Windows OCR; image processing basics", "Compression and cryptography: zip/unzip, encrypt/decrypt text and files, hash text"]],
+        ["Enterprise and Legacy Integrations", ["Active Directory operations (basic)", "Azure resource actions", "Terminal emulation: basic mainframe automation with terminal actions", "Exception handling frameworks: business exception vs system exception, retry mechanisms, email notification on failure"]]]],
+      ["Projects and Exam Prep", [
+        ["Dispatcher and Performer Project", ["Process queue design: dispatcher and performer model (similar to UiPath REFramework)", "Building it with Dataverse or Excel as the queue", "Applying exception handling, logging and retries", "Testing and documentation: test cases for flows, flow documentation, release notes"]],
+        ["Capstone, Interview and PL-500 Prep", ["End-to-end capstone, for example invoice processing: email, PDF extraction, Excel update, web entry and notification", "Common real-world scenarios: invoice processing, employee onboarding, report generation, data migration, web scraping", "Frequently asked interview questions: selectors, error handling, attended vs unattended, licensing", "PL-500 exam topics specific to Desktop", "Review and Q&A"]]]]
+    ];
+    const list = document.getElementById('list'), nav = document.getElementById('nav');
+    let n = 0;
+    P.forEach(([ph, days]) => {
+      const h = document.createElement('h3'); h.className = 'phase'; h.textContent = ph; list.appendChild(h);
+      days.forEach(([t, items]) => {
+        n++;
+        const d = document.createElement('details'); d.id = 'day' + n;
+        d.innerHTML = '<summary><span class="d">Day ' + n + '</span><span>' + t + '</span><span class="c">' + items.length + ' topics</span></summary><ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+        d.dataset.ph = ph; list.appendChild(d);
+        const a = document.createElement('a'); a.href = '#day' + n; a.innerHTML = '<b>Day ' + n + '</b><span>' + t + '</span>';
+        a.onclick = e => {e.preventDefault(); d.open = true; d.scrollIntoView({behavior: 'smooth'});};
+        nav.appendChild(a);
+      });
+    });
+    const all = [...list.querySelectorAll('details')], links = [...nav.children];
+    document.getElementById('all').onclick = () => all.forEach(d => d.open = true);
+    document.getElementById('none').onclick = () => all.forEach(d => d.open = false);
+    document.getElementById('q').oninput = e => {
+      const q = e.target.value.trim().toLowerCase();
+      all.forEach((d, i) => {
+        const m = !q || d.textContent.toLowerCase().includes(q);
+        d.classList.toggle('hide', !m); links[i].classList.toggle('hide', !m);
+        if (q && m) d.open = true;
+        d.querySelectorAll('li').forEach(li => {
+          li.innerHTML = li.textContent.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+          if (q) {const k = li.textContent.toLowerCase().indexOf(q); if (k > -1) {const t = li.textContent; li.innerHTML = esc(t.slice(0, k)) + '<mark>' + esc(t.slice(k, k + q.length)) + '</mark>' + esc(t.slice(k + q.length));} }
+        });
+      });
+      document.querySelectorAll('h3.phase').forEach(h => {let s = h.nextElementSibling, v = false; while (s && s.tagName === 'DETAILS') {if (!s.classList.contains('hide')) v = true; s = s.nextElementSibling;} h.classList.toggle('hide', !v);});
+    };
+    function esc(s) {return s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));}
+    const io = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {links.forEach(l => l.classList.remove('on')); const i = all.indexOf(e.target); if (links[i]) links[i].classList.add('on');} }), {rootMargin: '-20% 0px -70% 0px'});
+    all.forEach(d => io.observe(d));
+  </script>
+</body>
+
+</html>
